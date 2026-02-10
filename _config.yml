@@ -1,8 +1,8 @@
 # Site settings
 title: KTech Blog
 description: 기술 블로그
-baseurl: "" # 서브경로 (예: /blog)
-url: "" # GitHub Pages URL (예: https://username.github.io)
+baseurl: "/ktech-blog"
+url: "https://aaron-ai-ai.github.io"
 
 # Author
 author:
