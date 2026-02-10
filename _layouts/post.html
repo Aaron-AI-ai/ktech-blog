@@ -2,36 +2,60 @@
 layout: default
 ---
 <article class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%Y년 %m월 %d일" }}
-      </time>
-      {% if page.author %}
-        <span class="post-author">by {{ page.author }}</span>
+  <header class="post-header reveal">
+    <div class="post-header-inner">
+      <div class="post-meta-top">
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          {{ page.date | date: "%Y.%m.%d" }}
+        </time>
+        {% if page.categories.first %}
+        <span class="post-category-badge">{{ page.categories.first }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="post-title">{{ page.title }}</h1>
+
+      {% if page.description %}
+      <p class="post-description">{{ page.description }}</p>
       {% endif %}
-      {% if page.categories %}
-        <span class="post-categories">
-          {% for category in page.categories %}
-            <a href="{{ '/categories/' | append: category | relative_url }}">{{ category }}</a>
-          {% endfor %}
-        </span>
-      {% endif %}
+    </div>
+
+    <div class="post-header-decoration">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M0,100 Q50,80 100,100 L100,100 L0,100 Z" fill="currentColor"/>
+      </svg>
     </div>
   </header>
 
-  <div class="post-content">
-    {{ content }}
-  </div>
-
-  {% if page.tags %}
-  <footer class="post-footer">
-    <div class="post-tags">
-      {% for tag in page.tags %}
-        <span class="tag">#{{ tag }}</span>
-      {% endfor %}
+  <div class="post-body">
+    <div class="post-content reveal">
+      {{ content }}
     </div>
-  </footer>
-  {% endif %}
+
+    {% if page.tags %}
+    <footer class="post-footer reveal">
+      <div class="post-tags">
+        {% for tag in page.tags %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </footer>
+    {% endif %}
+
+    <nav class="post-nav reveal">
+      {% if page.previous.url %}
+      <a href="{{ page.previous.url | relative_url }}" class="post-nav-link post-nav-prev">
+        <span class="post-nav-label">이전 글</span>
+        <span class="post-nav-title">{{ page.previous.title | truncate: 30 }}</span>
+      </a>
+      {% endif %}
+
+      {% if page.next.url %}
+      <a href="{{ page.next.url | relative_url }}" class="post-nav-link post-nav-next">
+        <span class="post-nav-label">다음 글</span>
+        <span class="post-nav-title">{{ page.next.title | truncate: 30 }}</span>
+      </a>
+      {% endif %}
+    </nav>
+  </div>
 </article>

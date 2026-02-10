@@ -2,28 +2,68 @@
 layout: default
 ---
 <div class="home">
-  {{ content }}
-
-  <section class="post-list">
-    <h2>최근 글</h2>
-    {% for post in site.posts limit:10 %}
-      <article class="post-preview">
-        <h3>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h3>
-        <div class="post-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: "%Y년 %m월 %d일" }}
-          </time>
-        </div>
-        {% if post.excerpt %}
-          <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
-        {% endif %}
-      </article>
-    {% endfor %}
+  <section class="hero reveal">
+    <div class="hero-content">
+      <p class="hero-eyebrow">기술 블로그</p>
+      <h1 class="hero-title">
+        코드와 아이디어가<br>
+        <span class="hero-accent">만나는 곳</span>
+      </h1>
+      <p class="hero-description">
+        {{ content | strip_html | truncate: 100 }}
+      </p>
+    </div>
+    <div class="hero-decoration">
+      <div class="decoration-line"></div>
+      <div class="decoration-dot"></div>
+    </div>
   </section>
 
-  {% if site.posts.size == 0 %}
-    <p>아직 게시된 글이 없습니다.</p>
-  {% endif %}
+  <section class="post-section">
+    <div class="section-header reveal">
+      <h2 class="section-title">최근 글</h2>
+      <span class="section-count">{{ site.posts.size }}개의 글</span>
+    </div>
+
+    <div class="post-grid">
+      {% for post in site.posts limit:10 %}
+      <article class="post-card reveal">
+        <div class="post-card-inner">
+          <div class="post-card-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: "%Y.%m.%d" }}
+            </time>
+            {% if post.categories.first %}
+            <span class="post-category">{{ post.categories.first }}</span>
+            {% endif %}
+          </div>
+
+          <h3 class="post-card-title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h3>
+
+          {% if post.excerpt %}
+          <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+          {% endif %}
+
+          <div class="post-card-footer">
+            <a href="{{ post.url | relative_url }}" class="read-more">
+              <span>읽기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if site.posts.size == 0 %}
+    <div class="empty-state reveal">
+      <p>아직 게시된 글이 없습니다.</p>
+      <p class="empty-hint">첫 번째 글을 작성해보세요.</p>
+    </div>
+    {% endif %}
+  </section>
 </div>
